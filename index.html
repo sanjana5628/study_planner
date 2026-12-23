@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <h1>Study Planner</h1>
+          <p>Your goals, one task at a time.</p>
+        </div>
+      </div>
+
+      <div class="date-badge" id="todayDate">Today</div>
+    </header>
+
+    <!-- Welcome -->
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR STUDY SPACE</p>
+        <h2>Stay focused.<br>Make progress.</h2>
+        <p class="welcome-text">
+          Organize your studies and keep track of your daily goals.
+        </p>
+      </div>
+      <div class="welcome-icon">📚</div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon purple">📋</div>
+        <p>Total Tasks</p>
+        <h3 id="totalTasks">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <p>Completed</p>
+        <h3 id="completedTasks">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">⏳</div>
+        <p>Pending</p>
+        <h3 id="pendingTasks">0</h3>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="progress-card">
+      <div class="progress-top">
+        <div>
+          <h3>Study Progress</h3>
+          <p>Keep going, you're doing great!</p>
+        </div>
+        <span id="progressPercent">0%</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+
+      <p class="progress-caption" id="progressCaption">
+        Let's complete your first task!
+      </p>
+    </section>
+
+    <!-- Add Task -->
+    <section class="task-form-card">
+      <div class="section-title">
+        <div>
+          <h3 id="formTitle">Add a New Task</h3>
+          <p>Plan what you want to accomplish.</p>
+        </div>
+        <div class="form-icon">✏️</div>
+      </div>
+
+      <form id="taskForm">
+
+        <input type="hidden" id="editTaskId">
+
+        <div class="form-group">
+          <label for="taskTitle">Task Name</label>
+          <input
+            type="text"
+            id="taskTitle"
+            placeholder="e.g. Study Data Science Unit 1"
+            required
+            maxlength="100"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="taskSubject">Subject</label>
+          <input
+            type="text"
+            id="taskSubject"
+            placeholder="e.g. Data Science"
+            required
+            maxlength="50"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="taskDescription">Description</label>
+          <textarea
+            id="taskDescription"
+            placeholder="Add details about this task..."
+            rows="3"
+            maxlength="300"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDeadline">Deadline</label>
+            <input type="date" id="taskDeadline">
+          </div>
+
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="add-btn" id="submitBtn">
+            + Add Task
+          </button>
+
+          <button type="button" class="cancel-btn hidden" id="cancelEditBtn">
+            Cancel
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Task List -->
+    <section class="tasks-section">
+
+      <div class="section-title task-heading">
+        <div>
+          <h3>My Tasks</h3>
+          <p>Manage your study activities.</p>
+        </div>
+        <span id="taskListCount" class="task-count">0 tasks</span>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <div id="taskList" class="task-list">
+        <div class="empty-state">
+          <div class="empty-icon">📝</div>
+          <h3>No tasks yet</h3>
+          <p>Add your first study task above to get started.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <footer>
+      <p>STUDY PLANNER · BUILD YOUR HABITS</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
